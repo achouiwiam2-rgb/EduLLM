@@ -1,0 +1,353 @@
+
+/* =========================================
+   EduLLM - Assistant pedagogique intelligent
+   Design moderne et responsive
+========================================= */
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* VARIABLES */
+:root {
+    --primary: #6941a5;
+    --primary-dark: #43256f;
+    --primary-light: #eee7fa;
+    --secondary: #9874d1;
+    --background: #f6f4fb;
+    --white: #ffffff;
+    --text: #29243a;
+    --text-light: #77738a;
+    --border: #e6e0ef;
+    --success: #26865d;
+}
+
+/* BODY */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* HEADER */
+.header {
+    background: linear-gradient(135deg, #35205f, #7650bd);
+    color: var(--white);
+    text-align: center;
+    padding: 40px 20px;
+    box-shadow: 0 4px 18px rgba(40, 20, 80, 0.15);
+}
+
+.logo {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    font-size: 15px;
+    color: #e8ddff;
+}
+
+/* MAIN CONTAINER */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+/* WELCOME */
+.welcome {
+    text-align: center;
+    margin-bottom: 35px;
+    padding: 20px;
+}
+
+.welcome h1 {
+    color: var(--primary-dark);
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.welcome p {
+    color: var(--text-light);
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+/* EDUCATIONAL DOMAINS */
+.domains {
+    margin-bottom: 35px;
+}
+
+.domains h2 {
+    text-align: center;
+    color: var(--primary-dark);
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.domain-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.domain-item {
+    background: var(--white);
+    padding: 20px 12px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    color: #59418b;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+    box-shadow: 0 3px 12px rgba(50, 30, 90, 0.04);
+}
+
+.domain-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--secondary);
+    background: var(--primary-light);
+}
+
+/* NAVIGATION TABS */
+.tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.tab-button {
+    background: var(--white);
+    color: #59418b;
+    border: 1px solid var(--border);
+    padding: 14px 22px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.tab-button:hover {
+    background: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+.tab-button.active {
+    background: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+}
+
+/* TAB CONTENT */
+.tab-content {
+    display: none;
+    background: var(--white);
+    padding: 35px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    box-shadow: 0 5px 25px rgba(50, 30, 90, 0.07);
+    animation: fadeIn 0.3s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADINGS */
+.tab-content h2 {
+    color: var(--primary-dark);
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.tab-content p {
+    color: var(--text-light);
+    margin-bottom: 22px;
+    line-height: 1.7;
+}
+
+/* LABELS */
+label {
+    display: block;
+    font-weight: 600;
+    color: #49316f;
+    margin-top: 12px;
+    margin-bottom: 5px;
+}
+
+/* INPUTS */
+textarea,
+input,
+select {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0 18px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    background: #fcfbff;
+    color: var(--text);
+    outline: none;
+    transition: 0.3s;
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+textarea::placeholder,
+input::placeholder {
+    color: #aaa3b8;
+}
+
+textarea:focus,
+input:focus,
+select:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(128, 85, 197, 0.12);
+}
+
+/* BUTTONS */
+.tab-content button {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: var(--white);
+    border: none;
+    padding: 14px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.tab-content button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(90, 55, 145, 0.2);
+}
+
+.tab-content button:active {
+    transform: scale(0.98);
+}
+
+/* AI RESPONSES */
+.response {
+    background: #f7f4fc;
+    border-left: 4px solid var(--secondary);
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 25px;
+    min-height: 70px;
+    color: #403653;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: #89849a;
+    font-size: 13px;
+    margin-top: 40px;
+    background: #eeeaf6;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 850px) {
+
+    .domain-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 28px 15px;
+    }
+
+    .logo {
+        font-size: 32px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .welcome h1 {
+        font-size: 25px;
+    }
+
+    .domains h2 {
+        font-size: 19px;
+    }
+
+    .domain-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .domain-item {
+        padding: 15px 8px;
+        font-size: 12px;
+    }
+
+    .tabs {
+        flex-direction: column;
+    }
+
+    .tab-button {
+        width: 100%;
+    }
+
+    .tab-content {
+        padding: 22px 17px;
+    }
+
+    .tab-content h2 {
+        font-size: 21px;
+    }
+
+    .tab-content button {
+        width: 100%;
+    }
+
+    textarea {
+        min-height: 120px;
+    }
+}
